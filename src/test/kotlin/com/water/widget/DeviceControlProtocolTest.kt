@@ -115,7 +115,7 @@ class DeviceControlProtocolTest {
         }
         val mini = capture { done -> IlifeApi.masterWithToken("offline-mini", false) { _, error -> done(error) } }
         assertEquals("1,5", mini.getRequestProperty("ApplicationType"))
-        assertEquals("2.0.83", mini.getRequestProperty("VersionCode"))
+        assertEquals("2.0.190", mini.getRequestProperty("VersionCode"))
     }
 
     @Test fun callbackProgrammingErrorsEscapeWithoutASecondCallback() {
@@ -165,7 +165,7 @@ class DeviceControlProtocolTest {
             IlifeApi.sendSms("13800000000", "graph", "captcha-key", false) { _, error -> done(error) }
         }
         assertEquals("1,5", request.getRequestProperty("ApplicationType"))
-        assertEquals("2.0.83", request.getRequestProperty("VersionCode"))
+        assertEquals("2.0.190", request.getRequestProperty("VersionCode"))
         assertEquals("WaterWidget/${BuildConfig.VERSION_NAME} (Android)", request.getRequestProperty("User-Agent"))
         assertNull(request.url.query)
     }
@@ -192,7 +192,7 @@ class DeviceControlProtocolTest {
             IlifeApi.login("13800000000", "123456", false) { _, error -> done(error) }
         }
         assertEquals("1,5", request.getRequestProperty("ApplicationType"))
-        assertEquals("2.0.83", request.getRequestProperty("VersionCode"))
+        assertEquals("2.0.190", request.getRequestProperty("VersionCode"))
         assertNull(request.url.query)
         val body = JSONObject(request.body.toString("UTF-8"))
         assertEquals(4, body.length())
@@ -283,7 +283,7 @@ class DeviceControlProtocolTest {
         }
         val body = JSONObject(request.body.toString("UTF-8"))
         assertEquals("1,5", request.getRequestProperty("ApplicationType"))
-        assertEquals("2.0.178", request.getRequestProperty("VersionCode"))
+        assertEquals("2.0.190", request.getRequestProperty("VersionCode"))
         assertEquals(2, body.length())
         assertEquals("offline-mini-task", body.getString("adId"))
         assertEquals(101, body.getInt("type"))
@@ -323,7 +323,7 @@ class DeviceControlProtocolTest {
             for (request in listOf(first, second)) {
                 assertEquals("GET", request.requestMethod)
                 assertEquals(if (useApp) "1,1" else "1,5", request.getRequestProperty("ApplicationType"))
-                assertEquals(if (useApp) "3.1.9" else "2.0.178", request.getRequestProperty("VersionCode"))
+                assertEquals(if (useApp) "3.1.9" else "2.0.190", request.getRequestProperty("VersionCode"))
                 assertEquals("offline-token", request.getRequestProperty("Authorization"))
             }
             assertTrue(requests.isEmpty())

@@ -114,7 +114,6 @@ jobs:
           API_CID: ${{ secrets.API_CID }}
         run: |
           test -n "$API_GATEWAY"
-          test -n "$SIGN_SALT"
           test -n "$APP_SIGN_SALT"
           test -n "$MINI_SIGN_SALT"
           test -n "$API_CID"
@@ -158,8 +157,9 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-          EXPECTED_RELEASE_CERT_SHA256: 9bd997fcceb68c970799be397d65f4b9c4628af4bd0050422b230d82f8d9fc92
+          EXPECTED_RELEASE_CERT_SHA256: ${{ vars.EXPECTED_RELEASE_CERT_SHA256 }}
         run: |
+          test -n "$EXPECTED_RELEASE_CERT_SHA256"
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/waterwidget-release.jks"
           keytool -list -v -keystore "$RUNNER_TEMP/waterwidget-release.jks" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" | grep "SHA256:"
           apk_path="app/build/outputs/apk/release/app-release.apk"
@@ -197,5 +197,10 @@ jobs:
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             echo "Release already exists; keeping its current state and assets unchanged."
           else
-            gh release create "$GITHUB_REF_NAME" "$asset" --generate-notes
+            notes="docs/releases/${GITHUB_REF_NAME}.md"
+            if test -f "$notes"; then
+              gh release create "$GITHUB_REF_NAME" "$asset" --title "WaterWidget $GITHUB_REF_NAME" --notes-file "$notes"
+            else
+              gh release create "$GITHUB_REF_NAME" "$asset" --generate-notes
+            fi
           fi

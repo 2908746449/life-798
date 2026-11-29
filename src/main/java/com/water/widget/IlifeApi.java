@@ -26,6 +26,8 @@ import java.util.Random;
 public class IlifeApi {
     static final String GATEWAY = BuildConfig.API_GATEWAY;
     static final String CID = BuildConfig.API_CID;
+    // Alipay mini-program version reported by the current client on 2026-11-29.
+    private static final String ALIPAY_VERSION = "2.0.190";
     private static final String SIGN_SALT = BuildConfig.SIGN_SALT;
     private static volatile long appServerTimeOffsetMillis;
     private static final String UA = "WaterWidget/" + BuildConfig.VERSION_NAME + " (Android)";
@@ -137,7 +139,7 @@ public class IlifeApi {
                     body.put("cid", CID);
                 }
                 String resp = httpRawApp("POST", url, body.toString(), null,
-                        asApp ? "1,1" : "1,5", asApp ? "3.1.9" : "2.0.83");
+                        asApp ? "1,1" : "1,5", asApp ? "3.1.9" : ALIPAY_VERSION);
                 cb.onResult(new JSONObject(resp), null);
             } catch (java.io.IOException | JSONException e) {
                 cb.onResult(null, e.getMessage());
@@ -167,7 +169,7 @@ public class IlifeApi {
         new Thread(() -> {
             try {
                 String body = httpRawApp("GET", GATEWAY + "/acc/score/mission-lst", null, token,
-                        useApp ? "1,1" : "1,5", useApp ? "3.1.9" : "2.0.178");
+                        useApp ? "1,1" : "1,5", useApp ? "3.1.9" : ALIPAY_VERSION);
                 cb.onResult(new JSONObject(body), null);
             } catch (Exception e) {
                 cb.onResult(null, e.getMessage());
@@ -312,7 +314,7 @@ public class IlifeApi {
         new Thread(() -> {
             try {
                 String body = httpRawApp("GET", GATEWAY + "/acc/score/acc-score", null, token,
-                        useApp ? "1,1" : "1,5", useApp ? "3.1.9" : "2.0.178");
+                        useApp ? "1,1" : "1,5", useApp ? "3.1.9" : ALIPAY_VERSION);
                 cb.onResult(new JSONObject(body), null);
             } catch (java.io.IOException | org.json.JSONException e) {
                 cb.onResult(null, e.getMessage());
@@ -475,7 +477,7 @@ public class IlifeApi {
         String signature = Signer.signMini(adId, token, uid, BuildConfig.MINI_SIGN_SALT,
                 System.currentTimeMillis());
         return httpRawApp("POST", GATEWAY + "/acc/score/score-send?sign=" + signature,
-                body.toString(), token, "1,5", "2.0.178");
+                body.toString(), token, "1,5", ALIPAY_VERSION);
     }
 
     /** 同步获取 uid（从 view-info）。 */
@@ -524,7 +526,7 @@ public class IlifeApi {
                     + "&upgrade=true&ptype=91&rcp=false";
             final JSONObject json;
             try {
-                String body = httpRawApp("GET", url, null, token, appType, useApp ? "3.1.9" : "2.0.83");
+                String body = httpRawApp("GET", url, null, token, appType, useApp ? "3.1.9" : ALIPAY_VERSION);
                 json = new JSONObject(body);
             } catch (java.io.IOException | JSONException e) {
                 cb.onResult(null, e.getMessage());
@@ -736,7 +738,7 @@ public class IlifeApi {
     private static String httpRawApp(String method, String urlStr, String body,
                                      String token, String appType) throws java.io.IOException {
         return httpRawApp(method, urlStr, body, token, appType,
-                "1,1".equals(appType) ? "3.1.9" : "2.0.83");
+                "1,1".equals(appType) ? "3.1.9" : ALIPAY_VERSION);
     }
 
     private static String httpRawApp(String method, String urlStr, String body,

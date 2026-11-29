@@ -1,5 +1,9 @@
 # WaterWidget
 
+本仓库 fork 自 [nocookies111/life-798](https://github.com/nocookies111/life-798)。`v5.5.1` 将支付宝积分通道的请求版本统一更新为 `2.0.190`，覆盖短信验证码、登录、账户与积分查询、签到和积分任务；App 通道继续使用其独立的 `3.1.9` 协议。
+
+本 fork 的安装包使用独立签名，无法直接覆盖原作者签名的版本。应用内更新检查指向本仓库。修改范围及验证情况见 [v5.5.1 发布说明](docs/releases/v5.5.1.md)。
+
 WaterWidget 是一个面向慧生活798用户的第三方 Android 设备控制客户端，提供多账户管理、饮水设备启动、钱包充值、用水消费统计、桌面小部件、快捷设置磁贴与设备二维码添加功能。
 
 > 非官方项目，与慧生活798服务提供方无关。请仅使用你本人有权访问的账户和设备，并遵守相关服务规则。
@@ -63,7 +67,9 @@ cp secrets.properties.example secrets.properties
 
 Release 签名环境变量：`ANDROID_KEYSTORE_PATH`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD`。不要提交密钥或密码。
 
-GitHub PR 验证使用示例配置，不需要真实服务参数；标签发布还需配置上述五项 API Secrets，以及 `ANDROID_KEYSTORE_BASE64` 和三个签名密码 / 别名 Secrets。推送 `v*` 标签会触发发布流水线，已有同名 Release 时流水线不会替换其附件。
+GitHub PR 验证使用示例配置，不需要真实服务参数；标签发布需配置 `API_GATEWAY`、`APP_SIGN_SALT`、`MINI_SIGN_SALT`、`API_CID` 四项 API Secrets，以及 `ANDROID_KEYSTORE_BASE64` 和三个签名密码 / 别名 Secrets。旧通用接口的 `SIGN_SALT` 为可选配置，当前登录与任务流程使用各自的独立盐值。推送 `v*` 标签会触发发布流水线，已有同名 Release 时流水线不会替换其附件。
+
+发布仓库还需设置变量 `EXPECTED_RELEASE_CERT_SHA256`，值为本 fork 发布证书的 SHA-256 指纹（小写十六进制，无冒号）；流水线会核对 APK 签名。该值不是签名私钥。
 
 APK 默认输出位置：
 

@@ -5,8 +5,8 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
-internal const val PROJECT_URL = "https://github.com/nocookies111/life-798"
-internal const val LATEST_RELEASE_API = "https://api.github.com/repos/nocookies111/life-798/releases/latest"
+internal const val PROJECT_URL = "https://github.com/2908746449/life-798"
+internal const val LATEST_RELEASE_API = "https://api.github.com/repos/2908746449/life-798/releases/latest"
 
 enum class AutoUpdateCheck(val label: String, val intervalMillis: Long?) {
     OFF("关闭", null),

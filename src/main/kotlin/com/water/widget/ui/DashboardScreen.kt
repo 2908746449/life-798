@@ -761,7 +761,7 @@ private fun MineTab(
         HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
         SettingsRow(Icons.Default.Settings, "自动检查更新", autoUpdateLabel, onUpdateSettings)
         HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
-        SettingsRow(Icons.Default.Home, "项目地址", "GitHub · nocookies111/life-798", onProject)
+        SettingsRow(Icons.Default.Home, "项目地址", "GitHub · 2908746449/life-798", onProject)
         HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
         SettingsRow(Icons.Default.Favorite, "支持开发者", "通过爱发电支持开发与维护", onOpenSupport)
     }
