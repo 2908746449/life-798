@@ -33,12 +33,12 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.water.widget"
-        // 固定正式包名，所有本地与 CI 构建都保持一致；不要按 buildType 添加后缀。
+        // 独立包名允许 fork 与原作者签名的应用共存，并保留原版数据。
+        applicationId = "com.water.widget.fork"
         minSdk = 33
         targetSdk = 35
-        versionCode = 24
-        versionName = "5.5.1"
+        versionCode = 25
+        versionName = "5.5.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
